@@ -43,7 +43,7 @@ spec:
                 - luna
       containers:
       - name: app
-        image: ghcr.io/kim1t/donn-larso-valer:latest@sha256:5c8b9f075a128ada6e133df93d9ba57ac66b6b59d533022af8f5f9b4ffdab3dd # {"$imagepolicy": "flux-system:donn-larso-valer"}
+        image: ghcr.io/kim1t/donn-larso-valer:latest@sha256:e036fb938334958f8fa3da7a85c810dc70d3fa837592a437380c75874285a4c9 # {"$imagepolicy": "flux-system:donn-larso-valer"}
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
