@@ -1,18 +1,16 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\ArtGalleryController;
+use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\ArtworkController;
-use App\Http\Controllers\ExhibitionArtworkController;
-use App\Http\Controllers\ExhibitionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ConversationController;
-use App\Http\Controllers\MediaController;
+use App\Http\Controllers\ExhibitionArtworkController;
+use App\Http\Controllers\ExhibitionController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ParticipantController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -29,7 +27,8 @@ Route::get('/art-galleries', [ArtGalleryController::class, 'index']);
 Route::get('/art-galleries/{id}', [ArtGalleryController::class, 'show']);
 Route::post('/art-galleries', [ArtGalleryController::class, 'store']);
 Route::post('/art-galleries/{id}', [ArtGalleryController::class, 'update']);
-Route::post('/art-galleries/{id}', [ArtGalleryController::class, 'destroy']);
+Route::put('/art-galleries/{id}', [ArtGalleryController::class, 'update']);
+Route::delete('/art-galleries/{id}', [ArtGalleryController::class, 'destroy']);
 
 Route::post('/artworks/{id}', [ArtworkController::class, 'index']);
 Route::post('/artworks/{id}', [ArtworkController::class, 'show']);
@@ -71,6 +70,6 @@ Route::get('/user', function (Request $request) {
 
 Route::get('/test', function () {
     return response()->json([
-        'message' => 'DLSV API is working!'
+        'message' => 'DLSV API is working!',
     ]);
 });

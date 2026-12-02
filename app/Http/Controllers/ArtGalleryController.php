@@ -2,36 +2,37 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\ArtGallery;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ArtGalleryController extends Controller
 {
     // Retrieve all art galleries
-    public function index()
+    public function index(): JsonResponse
     {
         $artgalleries = ArtGallery::all();
 
         return response()->json([
             'message' => 'Art galleries retrieved successfully',
-            'data' => $artgalleries
+            'data' => $artgalleries,
         ], 200);
     }
 
     // Retrieve one art gallery
-    public function show($id)
+    public function show($id): JsonResponse
     {
         $artgallery = ArtGallery::find($id);
 
-        if (!$artgallery) {
+        if (! $artgallery) {
             return response()->json([
-                'message' => 'Art gallery not found'
+                'message' => 'Art gallery not found',
             ], 404);
         }
 
         return response()->json([
             'message' => 'Art gallery retrieved successfully',
-            'data' => $artgallery
+            'data' => $artgallery,
         ], 200);
     }
 
@@ -40,15 +41,15 @@ class ArtGalleryController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'location' => 'nullable|string',
-            'logo' => 'nullable|string',
+            'location' => 'nullable|string|max:255',
+            'logo' => 'nullable|string|max:255',
         ]);
 
         $artgallery = ArtGallery::create($validated);
 
         return response()->json([
             'message' => 'Art gallery created successfully',
-            'data' => $artgallery
+            'data' => $artgallery,
         ], 201);
     }
 
@@ -57,23 +58,23 @@ class ArtGalleryController extends Controller
     {
         $artgallery = ArtGallery::find($id);
 
-        if (!$artgallery) {
+        if (! $artgallery) {
             return response()->json([
-                'message' => 'Art gallery not found'
+                'message' => 'Art gallery not found',
             ], 404);
         }
 
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
-            'location' => 'sometimes|nullable|string',
-            'logo' => 'sometimes|nullable|string',
+            'location' => 'sometimes|nullable|string|max:255',
+            'logo' => 'sometimes|nullable|string|max:255',
         ]);
 
         $artgallery->update($validated);
 
         return response()->json([
             'message' => 'Art gallery updated successfully',
-            'data' => $artgallery
+            'data' => $artgallery,
         ], 200);
     }
 
@@ -82,16 +83,16 @@ class ArtGalleryController extends Controller
     {
         $artgallery = ArtGallery::find($id);
 
-        if (!$artgallery) {
+        if (! $artgallery) {
             return response()->json([
-                'message' => 'Art gallery not found'
+                'message' => 'Art gallery not found',
             ], 404);
         }
 
         $artgallery->delete();
 
         return response()->json([
-            'message' => 'Art gallery deleted successfully'
+            'message' => 'Art gallery deleted successfully',
         ], 200);
     }
 }

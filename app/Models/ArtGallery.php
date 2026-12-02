@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class ArtGallery extends Model
 {
-    //The $fillable property tells Laravel which fields can be filled when creating or updating an Artist record through mass assignment.
+    // The $fillable property tells Laravel which fields can be filled when creating or updating an Artist record through mass assignment.
     protected $fillable = [
         'name',
         'location',
@@ -24,7 +24,7 @@ class ArtGallery extends Model
         return $this->hasMany(Exhibition::class, 'art_gallery_id');
     }
 
-     public function participants(): MorphMany
+    public function participants(): MorphMany
     {
         return $this->morphMany(Participant::class, 'participantable');
     }
