@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\Participant;
-use App\Models\Conversation;
-use App\Models\User;
 use App\Models\ArtGallery;
+use App\Models\Conversation;
+use App\Models\Participant;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class ParticipantSeeder extends Seeder
 {

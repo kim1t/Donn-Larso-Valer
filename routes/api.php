@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\ArtGalleryController;
 use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\ArtworkController;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreArtistRequest;
@@ -10,26 +12,29 @@ use Illuminate\Http\Request;
 class ArtistController extends Controller
 {
     // function to handle requests to retrieve all artists data
-    public function index(){
-        $artists = Artist:: all();
+    public function index()
+    {
+        $artists = Artist::all();
+
         return response()->json([
             'message' => 'Artists retrieved successfully',
-            'data' => $artists
+            'data' => $artists,
         ], 200);
     }
 
-    public function show($id){
+    public function show($id)
+    {
         $artist = Artist::find($id);
 
-        if(!$artist){
+        if (! $artist) {
             return response()->json([
-                'message' => 'Artist not found'
+                'message' => 'Artist not found',
             ], 404);
         }
 
         return response()->json([
             'message' => 'Artist retrieved successfully',
-            'data' => $artist
+            'data' => $artist,
         ], 200);
     }
 
@@ -43,12 +48,13 @@ class ArtistController extends Controller
         ], 201);
     }
 
-    public function update(Request $request, $id){
+    public function update(Request $request, $id)
+    {
         $artist = Artist::find($id);
 
-        if(!$artist){
+        if (! $artist) {
             return response()->json([
-                'message' => 'Artist not found'
+                'message' => 'Artist not found',
             ], 404);
         }
 
@@ -62,23 +68,24 @@ class ArtistController extends Controller
 
         return response()->json([
             'message' => 'Artist updated successfully',
-            'data'=> $artist
+            'data' => $artist,
         ], 200);
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $artist = Artist::find($id);
 
-        if(!$artist){
+        if (! $artist) {
             return response()->json([
-                'message' => 'Artist not found'
+                'message' => 'Artist not found',
             ], 404);
         }
 
         $artist->delete();
 
         return response()->json([
-            'message' => 'Artist deleted successfully'
+            'message' => 'Artist deleted successfully',
         ], 200);
     }
 }

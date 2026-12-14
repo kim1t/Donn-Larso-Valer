@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\ArtGallery;
 
 test('all art galleries can be retrieved', function (): void {

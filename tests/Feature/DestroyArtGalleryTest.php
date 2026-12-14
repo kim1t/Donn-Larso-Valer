@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\ArtGallery;
 
 test('an art gallery can be deleted', function (): void {

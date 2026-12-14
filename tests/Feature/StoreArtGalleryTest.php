@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 test('an art gallery can be saved', function (): void {
     $galleryData = [
         'name' => 'Modern Art Gallery',
