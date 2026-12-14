@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Message;
+use Illuminate\Http\Request;
 
 class MessageController extends Controller
 {
@@ -13,7 +15,7 @@ class MessageController extends Controller
 
         return response()->json([
             'message' => 'Messages retrieved successfully',
-            'data' => $messages
+            'data' => $messages,
         ], 200);
     }
 
@@ -21,15 +23,15 @@ class MessageController extends Controller
     {
         $message = Message::find($id);
 
-        if (!$message) {
+        if (! $message) {
             return response()->json([
-                'message' => 'Message not found'
+                'message' => 'Message not found',
             ], 404);
         }
 
         return response()->json([
             'message' => 'Message retrieved successfully',
-            'data' => $message
+            'data' => $message,
         ], 200);
     }
 
@@ -45,7 +47,7 @@ class MessageController extends Controller
 
         return response()->json([
             'message' => 'Message sent successfully',
-            'data' => $message
+            'data' => $message,
         ], 201);
     }
 
@@ -53,9 +55,9 @@ class MessageController extends Controller
     {
         $message = Message::find($id);
 
-        if (!$message) {
+        if (! $message) {
             return response()->json([
-                'message' => 'Message not found'
+                'message' => 'Message not found',
             ], 404);
         }
 
@@ -68,7 +70,7 @@ class MessageController extends Controller
 
         return response()->json([
             'message' => 'Message updated successfully',
-            'data' => $message
+            'data' => $message,
         ], 200);
     }
 
@@ -76,16 +78,16 @@ class MessageController extends Controller
     {
         $message = Message::find($id);
 
-        if (!$message) {
+        if (! $message) {
             return response()->json([
-                'message' => 'Message not found'
+                'message' => 'Message not found',
             ], 404);
         }
 
         $message->delete();
 
         return response()->json([
-            'message' => 'Message deleted successfully'
+            'message' => 'Message deleted successfully',
         ], 200);
     }
 }

@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\Exhibition;
 use App\Models\Artwork;
+use App\Models\Exhibition;
+use Illuminate\Database\Seeder;
 
 class ExhibitionArtworkSeeder extends Seeder
 {
@@ -23,7 +25,7 @@ class ExhibitionArtworkSeeder extends Seeder
 
         foreach ($artworks as $artwork) {
             $exhibition->artworks()->syncWithoutDetaching([
-                $artwork->id
+                $artwork->id,
             ]);
         }
     }

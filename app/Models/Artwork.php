@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -17,17 +19,17 @@ class Artwork extends Model
     }
 
     public function medias()
-{
-    return $this->belongsToMany(Media::class, 'artwork_media');
-}
+    {
+        return $this->belongsToMany(Media::class, 'artwork_media');
+    }
 
-public function exhibitions()
-{
-    return $this->belongsToMany(
-        Exhibition::class,
-        'exhibition_artwork',
-        'artwork_id',
-        'exhibition_id'
-    )->withTimestamps();
-}
+    public function exhibitions()
+    {
+        return $this->belongsToMany(
+            Exhibition::class,
+            'exhibition_artwork',
+            'artwork_id',
+            'exhibition_id'
+        )->withTimestamps();
+    }
 }

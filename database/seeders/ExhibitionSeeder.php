@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\Exhibition;
 use App\Models\ArtGallery;
+use App\Models\Exhibition;
+use Illuminate\Database\Seeder;
 
 class ExhibitionSeeder extends Seeder
 {

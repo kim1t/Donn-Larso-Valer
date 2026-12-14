@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use App\Models\ArtGallery;
+use App\Models\Artist;
 use App\Models\Participant;
 use App\Models\User;
-use App\Models\Artist;
-use App\Models\ArtGallery;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ParticipantController extends Controller
 {
@@ -17,7 +19,7 @@ class ParticipantController extends Controller
 
         return response()->json([
             'message' => 'Participants retrieved successfully',
-            'data' => $participants
+            'data' => $participants,
         ], 200);
     }
 
@@ -26,15 +28,15 @@ class ParticipantController extends Controller
         $participant = Participant::with('participantable')
             ->find($id);
 
-        if (!$participant) {
+        if (! $participant) {
             return response()->json([
-                'message' => 'Participant not found'
+                'message' => 'Participant not found',
             ], 404);
         }
 
         return response()->json([
             'message' => 'Participant retrieved successfully',
-            'data' => $participant
+            'data' => $participant,
         ], 200);
     }
 
@@ -47,17 +49,17 @@ class ParticipantController extends Controller
                 Rule::in([
                     User::class,
                     Artist::class,
-                    ArtGallery::class
-                ])
+                    ArtGallery::class,
+                ]),
             ],
             'participantable_id' => 'required|integer|min:1',
         ]);
 
         $model = $validated['participantable_type'];
 
-        if (!$model::where('id', $validated['participantable_id'])->exists()) {
+        if (! $model::where('id', $validated['participantable_id'])->exists()) {
             return response()->json([
-                'message' => 'The selected participant does not exist'
+                'message' => 'The selected participant does not exist',
             ], 422);
         }
 
@@ -65,7 +67,7 @@ class ParticipantController extends Controller
 
         return response()->json([
             'message' => 'Participant added successfully',
-            'data' => $participant
+            'data' => $participant,
         ], 201);
     }
 
@@ -73,16 +75,16 @@ class ParticipantController extends Controller
     {
         $participant = Participant::find($id);
 
-        if (!$participant) {
+        if (! $participant) {
             return response()->json([
-                'message' => 'Participant not found'
+                'message' => 'Participant not found',
             ], 404);
         }
 
         $participant->delete();
 
         return response()->json([
-            'message' => 'Participant removed successfully'
+            'message' => 'Participant removed successfully',
         ], 200);
     }
 }

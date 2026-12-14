@@ -1,13 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 // Import the User model to interact with the users table
 use App\Models\User;
-
 // Import Request to receive data sent from Postman or the frontend
 use Illuminate\Http\Request;
-
 // Import Hash to check entered passwords against stored hashed passwords
 use Illuminate\Support\Facades\Hash;
 
@@ -17,30 +17,30 @@ class AuthController extends Controller
     // This function creates a new user account
     public function register(Request $request)
     {
-        //Validate the information sent by the user
+        // Validate the information sent by the user
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'username' => ['required','string','min:3','max:20', 'regex:/^[a-zA-Z0-9]+$/','unique:users,username',],
+            'username' => ['required', 'string', 'min:3', 'max:20', 'regex:/^[a-zA-Z0-9]+$/', 'unique:users,username'],
             'email' => 'required|email|max:255|unique:users,email',
-            'password' => 'required|string|min:8|max:255|confirmed',
+            'password' => 'required|string|min:8|max:255',
             'role' => 'required|in:artist,gallery',
             'date_of_birth' => 'required|date|before:today',
         ],
-        [
-            'name.required' => 'Please enter your name.',
-            'username.required' => 'Please enter a username.',
-            'username.min' => 'Your username must contain at least 3 characters.',
-            'username.max' => 'Your username cannot exceed 20 characters.',
-            'username.regex' => 'Username can only contain letters and numbers.',
-            'username.unique' => 'This username is already taken. Please choose another one.',
-            'email.required' => 'Please enter your email address.',
-            'email.email' => 'Please enter a valid email address.',
-            'email.unique' => 'This email address is already registered.',
-            'password.min' => 'Your password must contain at least 8 characters.',
-            'password.confirmed' => 'Your password confirmation does not match.',
-            'role.in' => 'Role must be either artist or gallery.',
-            'date_of_birth.before' => 'Date of birth must be before today.',
-        ]
+            [
+                'name.required' => 'Please enter your name.',
+                'username.required' => 'Please enter a username.',
+                'username.min' => 'Your username must contain at least 3 characters.',
+                'username.max' => 'Your username cannot exceed 20 characters.',
+                'username.regex' => 'Username can only contain letters and numbers.',
+                'username.unique' => 'This username is already taken. Please choose another one.',
+                'email.required' => 'Please enter your email address.',
+                'email.email' => 'Please enter a valid email address.',
+                'email.unique' => 'This email address is already registered.',
+                'password.min' => 'Your password must contain at least 8 characters.',
+                'password.confirmed' => 'Your password confirmation does not match.',
+                'role.in' => 'Role must be either artist or gallery.',
+                'date_of_birth.before' => 'Date of birth must be before today.',
+            ]
         );
 
         // stores validated details into user creation instance
@@ -71,7 +71,7 @@ class AuthController extends Controller
         $user = User::where('email', $validated['email'])->first();
 
         // Check if the user exists and if entered password matches the hashed password in db
-        if (!$user || !Hash::check($validated['password'], $user->password)) {
+        if (! $user || ! Hash::check($validated['password'], $user->password)) {
 
             // If the credentials are incorrect, return an error
             return response()->json([
@@ -79,17 +79,16 @@ class AuthController extends Controller
             ], 401);
         }
 
-        //Generate a Sanctum token for the existing user
+        // Generate a Sanctum token for the existing user
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        //Return a successful login response
+        // Return a successful login response
         return response()->json([
             'message' => 'Login successful',
             'user' => $user,
             'token' => $token,
         ], 200);
     }
-
 
     // LOGOUT API
     // This function logs out the authenticated user
@@ -104,7 +103,6 @@ class AuthController extends Controller
         ], 200);
     }
 
-
     // GET AUTHENTICATED USER API
     // This function retrieves the currently logged-in user
     public function user(Request $request)
@@ -114,6 +112,4 @@ class AuthController extends Controller
             'user' => $request->user(),
         ], 200);
     }
-
-
 }

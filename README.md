@@ -56,3 +56,10 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+I had to download a model from lmstudio like qwen 3.5.00 9b?
+
+
+learnt about llm- ai huggingface actually
+
+- about parameters and how we view it on the curves ex - mountain from bottom the we view the top
