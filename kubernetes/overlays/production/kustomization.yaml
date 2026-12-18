@@ -10,3 +10,20 @@ patches:
 - path: prune-protection.yaml
   target:
     kind: (Namespace|PersistentVolumeClaim)
+- target:
+    kind: Deployment
+    name: donn-larso-valer
+  patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: donn-larso-valer
+    spec:
+      template:
+        spec:
+          containers:
+          - name: app
+            resources:
+              requests:
+                cpu: 5m
+                memory: 64Mi
